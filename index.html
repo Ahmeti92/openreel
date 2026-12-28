@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>OpenReel</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="OpenReel"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#2b0a14"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/hls.js@1.5.20/dist/hls.light.min.js; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; media-src https: blob:; connect-src 'self' https: blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0AgMAAABAo+6hAAAACVBMVEX/8er/alUrChRBhaZAAAACMklEQVR42u2ZPZLDIAyFQWN6iuQ+HMFFcslNCh+B+8QFvZlhi/2LMXpCyZa4iYO/kSUZPcmJ/TCKg8ygBz3oQQ+6/5hai+VujJs7bT/uxpjt1kc/4tfnrYfe4s/ZvYNe/tyPIv1gzpv03t4i0Os+BoGO8GtFb/BWNZ3qMBB9zNkC6HzIfgZ0Om4wnj46UrlC2JFqjbAjlSsEnsVxkfjkNm5Igtv7VRLc3t+RJLd3yy/rSWGQ1KQzQ+cmnRi6/IPfkWNigy6sxfS2J5llcoNOLF2gJ7HDk8iJyNMlksqlbbsAsUwwg5uup0WJzkAsM7ZdomA7AYkrwj7ZdJ17wXREShwF2+042f29quiC6ALjTGKlbbrZZ1HRWUU3kogUYmXpDJOYe9RnUc2Dm256jCp6VdElqubYpKI3Fe1UtNfQNmjokyqDQUM71ZOfObr1/mAPbxekiBHSdfowPamqeNbQDqiPhaa9ZNuqNPakoRvpe6YDSl8QbM+anuaEDuhBhVlsux3jEz2B9E3YdtDMJ06cZixIn0e2bceEF/gtEpDt0GHbG3nzEv6Nobry6kRtO2SZOoIL779leLmeyYhJmZq0lXvP678SBbGdkJHCtIztSRRmEve15yotSDVKRnDcslU8Sf2EJNGZeYXwQkWT0MYmQB9dmZFWeSwthDXthHUwwK8EjTlBY/dxzpIin5lzpnZmkM8j7X6ZS09vOH/j175Ocr4YY9y1tX3HP2SDHvSgB604PgFsR3O9jE0lCQAAAABJRU5ErkJggg==">
+<style>
+:root{color-scheme:dark;--bg:#2b0a14;--deep:#1c060d;--card:#431321;--ink:#fff1ea;--dim:#dcb3ae;--hot:#ff6a55}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,system-ui,sans-serif;padding:env(safe-area-inset-top) 0 calc(150px + env(safe-area-inset-bottom))}
+main{max-width:1100px;margin:auto;padding:0 16px}
+h1{font-size:34px;line-height:1.05;margin:22px 0 4px;letter-spacing:-.02em}h2{font-size:20px;margin:26px 0 10px}p{margin:6px 0;color:var(--dim)}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:0 16px;background:var(--card)}
+button.hot{background:var(--hot);color:#2b0a14;font-weight:700}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+input,textarea{width:100%;min-height:46px;padding:10px 14px;border:1px solid #7d3a48;border-radius:12px;background:var(--deep);margin:4px 0 10px}
+label{font-size:14px;color:var(--dim)}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:6px -16px 14px;padding:0 16px;scrollbar-width:none}.chips button{flex:none}.chips [aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.tile{background:none;padding:0;text-align:left;border-radius:14px;display:block}
+.tile span{display:block;aspect-ratio:4/3;border-radius:14px;background:var(--card) center/cover;margin-bottom:7px}
+.tile b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:15px;line-height:1.25;overflow-wrap:anywhere}.tile small,.row small{color:var(--dim);font-size:13px}
+.row{display:flex;width:100%;align-items:center;gap:12px;text-align:left;padding:10px 12px;margin-bottom:8px;min-height:60px}.row img{width:46px;height:46px;border-radius:9px;object-fit:cover;flex:none}.row div{flex:1;overflow-wrap:anywhere}.row small{display:block}
+.box{background:var(--card);border-radius:16px;padding:16px;margin:12px 0}.bar{display:flex;gap:8px;flex-wrap:wrap}
+nav{position:fixed;inset:auto 0 0;background:var(--deep);display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:5}
+nav button{flex:1;background:none;padding:4px 0;font-size:13px;color:var(--dim);display:grid;place-items:center;gap:2px}nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}nav [aria-current=page]{color:var(--hot);font-weight:600}
+#mini{position:fixed;inset:auto 8px calc(68px + env(safe-area-inset-bottom));background:var(--ink);color:var(--bg);border-radius:14px;padding:8px 10px;z-index:5;max-width:700px;margin:auto}#mini div{display:flex;align-items:center;gap:8px}#mini b{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#mini button{background:none;min-width:44px;padding:0}#mini audio{width:100%;height:36px}
+#sheet{position:fixed;inset:0;background:var(--deep);z-index:9;overflow:auto;padding:calc(8px + env(safe-area-inset-top)) 16px calc(30px + env(safe-area-inset-bottom))}#sheet>div{max-width:900px;margin:auto}
+video{width:100%;max-height:62vh;background:#000;border-radius:12px;display:block;margin:10px 0}
+.err{color:#ffc3b5}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+<main id="view"></main>
+<section id="sheet" role="dialog" aria-modal="true" aria-label="Details" hidden></section>
+<aside id="mini" aria-label="Audio player" hidden><div><b id="aname"></b><button id="anext" aria-label="Next track">Next</button><button id="astop" aria-label="Stop audio">Stop</button></div><audio id="audio" controls preload="none"></audio></aside>
+<nav id="nav" aria-label="Main"></nav>
+<script src="app.js" defer></script>
+</body></html>
